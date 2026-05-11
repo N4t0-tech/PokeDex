@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+.title-font {
+    font-family: 'Press Start 2P', monospace;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.gacha-btn {
+    transition: all 0.2s;
+    letter-spacing: 1px;
+}
+.gacha-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+}
+.gacha-btn:active {
+    transform: translateY(0);
+}
+.gacha-btn:disabled {
+    opacity: 0.5;
+    transform: none;
+}
+
+.rarity-common {
+    background: linear-gradient(135deg, #a1887f, #8d6e63);
+    color: #fff;
+}
+.rarity-rare {
+    background: linear-gradient(135deg, #bdbdbd, #9e9e9e);
+    color: #222;
+    box-shadow: 0 0 8px rgba(158, 158, 158, 0.5);
+}
+.rarity-ultra {
+    background: linear-gradient(135deg, #ffd54f, #ffb300);
+    color: #222;
+    box-shadow: 0 0 12px rgba(255, 179, 0, 0.6);
+}
+.rarity-secret {
+    background: linear-gradient(135deg, #ff80ab, #ff4081, #e040fb);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(255, 64, 129, 0.7);
+    animation: rainbow-glow 2s infinite;
+}
+
+@keyframes rainbow-glow {
+    0% { box-shadow: 0 0 10px rgba(255, 64, 129, 0.5); }
+    25% { box-shadow: 0 0 10px rgba(255, 179, 0, 0.5); }
+    50% { box-shadow: 0 0 10px rgba(0, 230, 118, 0.5); }
+    75% { box-shadow: 0 0 10px rgba(41, 121, 255, 0.5); }
+    100% { box-shadow: 0 0 10px rgba(255, 64, 129, 0.5); }
+}
+
+.gacha-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.gacha-content {
+    text-align: center;
+    padding: 2rem;
+}
+
+.card-flip-container {
+    width: 220px;
+    height: 310px;
+    perspective: 1200px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.card-flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.card-flip-inner.flipped {
+    transform: rotateY(180deg);
+}
+
+.card-flip-front,
+.card-flip-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.card-flip-front {
+    background: linear-gradient(145deg, #1a237e, #283593);
+    border: 3px solid #ffd700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+}
+
+.card-flip-front .pokeball-icon {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    animation: pulse 1.5s infinite;
+}
+
+.card-flip-front .pull-text {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.7rem;
+    color: #ffd700;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.card-flip-back {
+    transform: rotateY(180deg);
+    background: var(--rarity-bg, linear-gradient(135deg, #667eea, #764ba2));
+    border: 3px solid var(--rarity-color, #667eea);
+    box-shadow: 0 0 25px var(--rarity-glow, rgba(102, 126, 234, 0.4));
+}
+
+.card-flip-back img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    padding: 0.5rem;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.card-flip-back .card-body {
+    padding: 0.75rem 0.5rem;
+}
+
+.card-flip-back .card-title {
+    text-transform: capitalize;
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-flip-back .card-text {
+    font-size: 0.85rem;
+    margin-bottom: 0.15rem;
+    opacity: 0.9;
+}
+
+.card-collection {
+    transition: all 0.3s;
+    cursor: default;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.card-collection:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.card-collection .rarity-stars {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+.card-collection img {
+    height: 150px;
+    object-fit: contain;
+    padding: 0.5rem;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.multi-card {
+    transition: all 0.5s;
+    opacity: 0;
+    transform: scale(0.8) rotateY(180deg);
+}
+
+.multi-card.revealed {
+    opacity: 1;
+    transform: scale(1) rotateY(0deg);
+}
+
+.progress {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #ffd700, #ff6f00);
+    transition: width 0.5s ease;
+}
+
+.loading-dots::after {
+    content: '';
+    animation: dots 1.5s infinite;
+}
+
+@keyframes dots {
+    0% { content: ''; }
+    25% { content: '.'; }
+    50% { content: '..'; }
+    75% { content: '...'; }
+    100% { content: ''; }
+}
+
+.type-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin: 1px;
+    color: #fff;
+}
+
+.pull-count {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.6rem;
+    color: #aaa;
+}
+
+.new-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 10;
+    animation: bounce-in 0.5s ease;
+}
+
+@keyframes bounce-in {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+.collection-title {
+    border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.gacha-count-badge {
+    font-size: 1.2rem;
+    padding: 0.3rem 1rem;
+}
