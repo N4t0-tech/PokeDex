@@ -69,9 +69,7 @@ function flipCardHTML(p, r) {
     const t = p.types.map(typeBadge).join(' ');
     return `<div class="card-flip-container">
         <div class="card-flip-inner" id="fi">
-            <div class="card-flip-front">
-                <div class="pokeball-icon">⚡</div>
-                <div class="pull-text">¿QUIÉN SERÁ?</div>
+            <div class="card-flip-front" style="background-image:url('images/tcg-card-back.jpg');background-size:cover;background-position:center;">
             </div>
             <div class="card-flip-back" style="--rarity-bg:${r.bg};--rarity-color:${r.color};--rarity-glow:${r.glow}">
                 <img src="${p.image}" alt="${p.name}">

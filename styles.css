@@ -5,13 +5,35 @@
     text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
 }
 
+header h1 {
+    position: relative;
+    display: inline-block;
+}
+header h1::after {
+    content: '';
+    display: block;
+    width: 70%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #ee1515, #ffde00, #ee1515, transparent);
+    margin: 12px auto 0;
+    border-radius: 2px;
+}
+
 .gacha-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #cc0000, #ee1515);
+    border: 2px solid #222;
+    color: #fff !important;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    box-shadow: 0 4px 15px rgba(238, 21, 21, 0.4);
     transition: all 0.2s;
     letter-spacing: 1px;
 }
 .gacha-btn:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+    box-shadow: 0 8px 25px rgba(238, 21, 21, 0.6);
 }
 .gacha-btn:active {
     transform: translateY(0);
@@ -19,6 +41,85 @@
 .gacha-btn:disabled {
     opacity: 0.5;
     transform: none;
+    box-shadow: none;
+}
+
+.pokeball-icon-btn {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(to bottom, #f0f0f0 0%, #f0f0f0 48%, #222 48%, #222 52%, #f0f0f0 52%, #f0f0f0 100%);
+    border: 2px solid #222;
+    position: relative;
+    flex-shrink: 0;
+}
+.pokeball-icon-btn::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    background: #f0f0f0;
+    border: 2px solid #222;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.pokeball-loader-card {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(to bottom, #ee1515 0%, #ee1515 47%, #222 47%, #222 53%, #f0f0f0 53%, #f0f0f0 100%);
+    border: 3px solid #222;
+    position: relative;
+    margin-bottom: 1rem;
+    animation: shake 1.2s infinite ease-in-out;
+}
+.pokeball-loader-card::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    background: #f0f0f0;
+    border: 3px solid #222;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes shake {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(15deg); }
+    40% { transform: rotate(-15deg); }
+    60% { transform: rotate(8deg); }
+    80% { transform: rotate(-8deg); }
+}
+
+.pokeball-sad {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(to bottom, #888 0%, #888 47%, #666 47%, #666 53%, #aaa 53%, #aaa 100%);
+    border: 3px solid #555;
+    position: relative;
+    display: inline-block;
+    opacity: 0.4;
+    filter: grayscale(1);
+}
+.pokeball-sad::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    background: #aaa;
+    border: 3px solid #555;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
 }
 
 .rarity-common {
@@ -105,31 +206,24 @@
 }
 
 .card-flip-front {
-    background: linear-gradient(145deg, #1a237e, #283593);
-    border: 3px solid #ffd700;
+    background: linear-gradient(145deg, #0d2b5e, #1a3f7a);
+    border: 4px solid #1a237e;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 1rem;
-    box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
-}
-
-.card-flip-front .pokeball-icon {
-    font-size: 5rem;
-    margin-bottom: 1rem;
-    animation: pulse 1.5s infinite;
+    padding: 1.5rem;
+    box-shadow: 0 0 30px rgba(26, 35, 126, 0.5);
+    background-image:
+        radial-gradient(circle at 30% 20%, rgba(255,255,255,0.05) 0%, transparent 50%),
+        radial-gradient(circle at 70% 80%, rgba(255,255,255,0.03) 0%, transparent 50%);
 }
 
 .card-flip-front .pull-text {
     font-family: 'Press Start 2P', monospace;
-    font-size: 0.7rem;
+    font-size: 0.65rem;
     color: #ffd700;
-}
-
-@keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.1); }
+    text-align: center;
 }
 
 .card-flip-back {
@@ -210,21 +304,8 @@
 }
 
 .progress-bar {
-    background: linear-gradient(90deg, #ffd700, #ff6f00);
+    background: linear-gradient(90deg, #ee1515, #cc0000);
     transition: width 0.5s ease;
-}
-
-.loading-dots::after {
-    content: '';
-    animation: dots 1.5s infinite;
-}
-
-@keyframes dots {
-    0% { content: ''; }
-    25% { content: '.'; }
-    50% { content: '..'; }
-    75% { content: '...'; }
-    100% { content: ''; }
 }
 
 .type-badge {
@@ -236,12 +317,6 @@
     text-transform: uppercase;
     margin: 1px;
     color: #fff;
-}
-
-.pull-count {
-    font-family: 'Press Start 2P', monospace;
-    font-size: 0.6rem;
-    color: #aaa;
 }
 
 .new-badge {
@@ -259,12 +334,7 @@
 }
 
 .collection-title {
-    border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+    border-bottom: 2px solid rgba(238, 21, 21, 0.3);
     padding-bottom: 0.5rem;
     margin-bottom: 1rem;
-}
-
-.gacha-count-badge {
-    font-size: 1.2rem;
-    padding: 0.3rem 1rem;
 }
